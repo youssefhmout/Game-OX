@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <p >jour X : <span id="x">0</span></p>
+    <p >jour O : <span id="o">0</span></p>
+    <div>
+        <button id="1" onclick="clickk(this) "></button>
+        <button id="2" onclick="clickk(this)"></button>
+        <button id="3" onclick="clickk(this)"></button>
+        <button id="4" onclick="clickk(this)"></button>
+        <button id="5" onclick="clickk(this)"></button>
+        <button id="6" onclick="clickk(this)"></button>
+        <button id="7" onclick="clickk(this)"></button>
+        <button id="8" onclick="clickk(this)"></button>
+        <button id="9" onclick="clickk(this)"></button>
+    </div>
+    <p id="message"> </p>
+    <br><br>
+    <button onclick="msa7()" id="restart">Restart</button>
+    <script>
+        let jour = "X";
+        function msa7() {
+            for (let i = 1; i <= 9; i++) {
+                document.getElementById(`${i}`).innerHTML = '';               
+                 document.getElementById(`${i}`).disabled = false;
+                 document.getElementById(`${i}`).className="";
+
+            }
+            document.getElementById(`message`).innerHTML = '';
+
+        }
+        function clickk(button) {
+            if (button.innerText == "") {
+
+                button.innerText = jour;
+                button.disabled=true ;
+                if( jour=="X"){
+                    button.className="xx";
+                }
+                else {
+                    button.className="oo" ;
+                }
+
+            }
+
+
+
+            if (gange() == true) {
+                document.getElementById("message").innerHTML = ` le jour ${jour} gangé`;
+                if(jour=="X"){
+                    let x = Number(document.getElementById("x").innerHTML);
+                    x++;
+                    document.getElementById("x").innerHTML=x
+                }
+                else{
+                    let o = Number(document.getElementById("o").innerHTML) ;
+                    o++ ;
+                    document.getElementById("o").innerHTML=o
+
+                }
+                for (let i = 1; i <= 9; i++) {
+                        document.getElementById(`${i}`).disabled = true;
+                        if( document.getElementById(`${i}`).innerText==""){
+                           document.getElementById(`${i}`).className="vide"
+                        }
+                }
+
+            }
+            if (gange() == "ta3adol") {
+                document.getElementById("message").innerHTML = `تعادل بين الفرقين `;
+                for (let i = 1; i <= 9; i++) {
+                    document.getElementById(`${i}`).disabled = true;
+
+                }
+
+
+            }
+            else {
+
+                if (jour == "X") {
+                    jour = "O";
+                }
+                else {
+                    jour = "X"
+                }
+
+
+            }
+
+        }
+        function gange() {
+            let b1 = document.getElementById("1").innerText;
+            let b2 = document.getElementById("2").innerText;
+            let b3 = document.getElementById("3").innerText;
+            let b4 = document.getElementById("4").innerText;
+            let b5 = document.getElementById("5").innerText;
+            let b6 = document.getElementById("6").innerText;
+            let b7 = document.getElementById("7").innerText;
+            let b8 = document.getElementById("8").innerText;
+            let b9 = document.getElementById("9").innerText;
+            if (b1 !== "" && b1 === b2 && b2 === b3) {
+
+                return true;
+            }
+            else if (b4 !== "" && b4 === b5 && b4 === b6) {
+                return true;
+            }
+            else if (b7 !== "" && b7 === b8 && b8 === b9) {
+                return true;
+            }
+            else if (b1 !== "" && b1 === b5 && b1 === b9) {
+                return true;
+            }
+            else if (b3 !== "" && b3 === b5 && b5 === b7) {
+                return true;
+            }
+            else if (b1 !== "" && b1 === b4 && b4 === b7) {
+                return true;
+            }
+            else if (b2 !== "" && b5 === b2 && b2 === b8) {
+                return true;
+            }
+            else if (b3 !== "" && b3 === b6 && b9 === b3) {
+                return true;
+            }
+            else if (b1 !== "" && b2 !== "" && b3 !== "" && b4 !== "" && b5 !== "" && b6 !== "" && b7 !== "" && b8 !== "" && b9 !== "") {
+                return "ta3adol"
+            }
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>
